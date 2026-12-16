@@ -26,7 +26,7 @@ public abstract class ArriendoEquipo implements IValorizable {
             throw new IllegalArgumentException("El codigo es Obligatorio");
         }
         this.codigo = codigo.trim();
-    }
+    }// NO SE HACER LA OTRA VALIDACION...
 
     public String getDescripcion() {
         return descripcion;
@@ -91,4 +91,6 @@ public abstract class ArriendoEquipo implements IValorizable {
     public String getNombreCliente(){
         return cliente.getNombre();
     }
+
+    public abstract String getTipo();
 }

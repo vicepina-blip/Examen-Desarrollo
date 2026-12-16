@@ -17,6 +17,9 @@ public class Camara extends ArriendoEquipo {
     }
 
     public void setResolucion(int resolucion) {
+        if (resolucion != 24 && resolucion != 48 && resolucion != 100){
+            throw new IllegalArgumentException("la resolucion debe ser 24, 48 o 100 MEGAPIXELES");
+        }
         this.resolucion = resolucion;
     }
 
@@ -25,6 +28,9 @@ public class Camara extends ArriendoEquipo {
     }
 
     public void setSensor(String sensor) {
+        if (sensor == null || !(sensor.equals("APS-C")|| sensor.equals("FULL FRAME"))){
+            throw new IllegalArgumentException("el sensor debe ser APS-C o FULL FRAME");
+        }
         this.sensor = sensor;
     }
 
@@ -43,5 +49,10 @@ public class Camara extends ArriendoEquipo {
             valor = valor + 2000 *getDias();
         }
         return valor;
+    }
+
+    @Override
+    public String getTipo(){
+        return "Camara";
     }
 }
